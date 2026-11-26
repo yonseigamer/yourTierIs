@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>그래서 님의 티어는?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafafa;color:#222;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}main{max-width:1200px;margin:48px auto;padding:0 20px}h1{font-size:clamp(22px,4vw,32px);text-align:center;margin:0 0 32px}.table-wrap{overflow-x:auto;border:1px solid #ddd;border-radius:6px;background:white}table{border-collapse:collapse;width:100%;table-layout:fixed;min-width:620px}th,td{border-bottom:1px solid #ddd;border-right:1px solid #ddd;padding:12px;text-align:center;vertical-align:middle}thead th{background:#f1f1f1;font-size:15px}th:first-child{width:72px}tr:last-child>*{border-bottom:0}tr>*:last-child{border-right:0}tbody th{font-size:20px;font-weight:750}td{height:72px}.names{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.name{padding:5px 9px;border:1px solid #ddd;border-radius:4px;font-size:14px;overflow-wrap:anywhere;max-width:100%}.s{background:#f4b5b5}.ap{background:#f7cca5}.a0{background:#f8dfae}.bp{background:#f7edb5}.b0{background:#dce9b8}.cp{background:#c7e5ce}.c0{background:#c6dce9}.d{background:#dedede}@media(max-width:600px){main{margin:24px auto;padding:0 10px}h1{margin-bottom:20px}th,td{padding:8px}th:first-child{width:52px}}
+body{background:#05060a;color:#f0f3fa}main{margin-top:12px}.brand{margin:0 auto 24px}.brand img{display:block;width:min(100%,420px);height:auto;margin:auto}.table-wrap{background:#10131b;border-color:#303747}thead th{background:#17243d;color:#eaf1ff}th,td{border-color:#303747}.name{border-color:#35445e;background:#182238}tbody th{color:#fff}.s{background:#164da1}.ap{background:#204783}.a0{background:#25406d}.bp{background:#293b56}.b0{background:#303b4c}.cp{background:#363e4a}.c0{background:#353a43}.d{background:#292d35}
+</style>
+</head>
+<body><main>
+<h1 class="brand"><img src="logo.png" alt="그래서 님의 티어는? 여기입니다." width="1448" height="1086"></h1>
+<div class="table-wrap" tabindex="0" role="region" aria-label="라인별 티어표"><table><thead><tr><th scope="col">티어</th><th scope="col">탑</th><th scope="col">정글</th><th scope="col">미드</th><th scope="col">원딜</th><th scope="col">서포터</th></tr></thead><tbody id="tiers"></tbody></table></div>
+</main>
+<script>
+// 각 포지션의 티어 배열에 닉네임을 추가합니다.
+const players = {
+  top:     {"S":[],"A+":[],"A0":[],"B+":[],"B0":[],"C+":[],"C0":[],"D":[]},
+  jungle:  {"S":[],"A+":[],"A0":[],"B+":[],"B0":[],"C+":[],"C0":[],"D":[]},
+  mid:     {"S":[],"A+":[],"A0":[],"B+":[],"B0":[],"C+":[],"C0":[],"D":[]},
+  adc:     {"S":[],"A+":[],"A0":[],"B+":[],"B0":[],"C+":[],"C0":[],"D":[]},
+  support: {"S":[],"A+":[],"A0":[],"B+":[],"B0":[],"C+":[],"C0":[],"D":[]}
+};
+const ranks=[["S","s"],["A+","ap"],["A0","a0"],["B+","bp"],["B0","b0"],["C+","cp"],["C0","c0"],["D","d"]];
+for(const [rank,color] of ranks){const row=document.createElement('tr');const header=document.createElement('th');header.scope='row';header.className=color;header.textContent=rank;row.append(header);for(const position of Object.keys(players)){const cell=document.createElement('td');const names=document.createElement('div');names.className='names';for(const player of players[position][rank]){const name=document.createElement('span');name.className='name';name.textContent=player;names.append(name)}cell.append(names);row.append(cell)}document.getElementById('tiers').append(row)}
+</script></body></html>
